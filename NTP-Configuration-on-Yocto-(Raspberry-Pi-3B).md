@@ -45,5 +45,19 @@ To use ntpdate along with ntp, use the command `ntpdate -u server-name`. This co
 ![Procedure to get NTP Working](https://user-images.githubusercontent.com/89832913/204684716-a0628742-1d7f-49af-bacd-8e8979151fe1.png)
 
 
-   
+# Additional Information on the NTP Packages
+The above information includes details for the packages: `ntpd` and `ntpdate`
+
+Additional packages can be included based on the use case which are provided at the following link:
+
+[Additional NTP Packages](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Beaglebone-Black-NTP-Support)
+
+# Buildroot NTP Package
+The following link has the details to get the ntp package on buildroot build system for BeagleBone Device:
+
+[Buildroot NTP Package](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Beaglebone-Black-NTP-Support)
+
+# References
+1. [NTP Pool of Servers](https://www.pool.ntp.org/en/)
+
 
