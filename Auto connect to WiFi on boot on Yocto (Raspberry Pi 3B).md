@@ -57,9 +57,12 @@ INITSCRIPT_PARAMS_${PN} = "default"
 ```
 1. In the `do_install` method perform the following steps
    1. Provide adequate permission using the command : `install -m 0755 -d ${D}${bindir}`
+   
    Here {bindir} refers to the location /usr/bin/
    2. Copy the wpa_supplicant.conf from the remote repository to the `{bindir}` using the command: `install -m 0755 ${S}/wpa_supplicant.conf ${D}${bindir}/`
-   The `S` over here refers the source location (github repository).
+   
+   The `S` over here refers the source location (github repository). For better organization use folder structure. The value of `S` in that case would look : `S = "${WORKDIR}/git/wifi-autoconnect/`
+
    3. Provide adequate permission to the init.d directory using the command :
    `install -m 0755 -d ${D}${sysconfdir}/init.d`
    4. Copy to the start-up script from the remote repository to the `init.d` using the command: 
