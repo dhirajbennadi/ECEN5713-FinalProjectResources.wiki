@@ -103,7 +103,10 @@ The commands would copy the wpa_supplicant.conf from /usr/bin to /etc/ which the
 5. Check if the wifi-startup-script.sh is running by including some echo statements in the script
 
 # Advantages
-The idea can to extended to create multiple such start-up scripts and bitbakes files for each of the packages and use the same steps as mentioned above and getting them running on boot.
+1. The idea can to extended to create multiple such start-up scripts and bitbakes files for each of the packages and use the same steps as mentioned above and getting them running on boot.
+2. The above method will work for all versions of Raspberry Pi or any linux based embedded system.
+
+
 
 
 
