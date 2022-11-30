@@ -56,7 +56,7 @@ INITSCRIPT_PACKAGES     = "${PN}"
 INITSCRIPT_NAME_${PN}   = "wifi-startup-script.sh"
 INITSCRIPT_PARAMS_${PN} = "default"
 ```
-1. In the `do_install` method perform the following steps
+7. In the `do_install` method perform the following steps
    1. Provide adequate permission using the command : `install -m 0755 -d ${D}${bindir}`
    
    Here {bindir} refers to the location /usr/bin/
@@ -69,10 +69,12 @@ INITSCRIPT_PARAMS_${PN} = "default"
    4. Copy to the start-up script from the remote repository to the `init.d` using the command: 
    `install -m 0755 ${S}/wifi-startup-script.sh ${D}${sysconfdir}/init.d`
 
-2. The start-up script would have the following commands
+8. The start-up script would have the following commands
 
 ```
 #!/bin/sh
+
+echo "WiFi Autoconnect Script is Running"
 
 ifdown wlan0
 
@@ -84,6 +86,9 @@ ifup wlan0
 
 The commands would copy the wpa_supplicant.conf from /usr/bin to /etc/ which the wifi interface will use to connect to the wifi
 
+9. Test the working using ping command to any host
+    Example: `ping www.google.com`
+
 # General Checks
 1. Use a general template for the .bb file as used in the assignments
 2. The .bb file should contain the following command to be part of the initialization on boot
@@ -94,6 +99,8 @@ The commands would copy the wpa_supplicant.conf from /usr/bin to /etc/ which the
 4. Once the image is built, check if the wifi-startup-script.sh is available in the rootfs section
    
    Location: /etc/init.d/wifi-startup-script.sh
+
+5. Check if the wifi-startup-script.sh is running by including some echo statements in the script
 
 # Advantages
 The idea can to extended to create multiple such start-up scripts and bitbakes files for each of the packages and use the same steps as mentioned above and getting them running on boot.
