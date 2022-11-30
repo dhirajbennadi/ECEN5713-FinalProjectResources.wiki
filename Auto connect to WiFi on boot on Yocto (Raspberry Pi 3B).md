@@ -2,7 +2,7 @@
 
 This page contains the details to auto connect to a known wifi network on boot
 
-The following page outlines the procedure to connect to WiFi on Yocto for a Raspberry Pi board. The implementation steps are generic irrespective of the board version.
+The following page outlines the procedure to connect to WiFi using Yocto build system for a Raspberry Pi board. The implementation steps are generic irrespective of the board version.
 
 [Wifi Configuration](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/WiFi-and-ssh-Configuration-on-RaspberryPi-with-Yocto-Image)
 
@@ -14,8 +14,9 @@ All the above knowledge are covered as part of the course learnings
 
 # Copy of scripts on boot
 
-1. Host a github with the file wpa_supplicant.conf and a shell script (eg:wifi-startup-script.sh ) to copy the wpa_supplicant.conf file to the desired destination (etc/init.d/wifi-startup-script.sh)
+1. Host a github repository with the file wpa_supplicant.conf and a shell script (eg: wifi-startup-script.sh ) to copy the wpa_supplicant.conf file to the desired destination (etc/init.d/wifi-startup-script.sh)
    The wpa_supplicant.conf file generally has the following content
+
 ```
 ctrl_interface=/var/run/wpa_supplicant
 ctrl_interface_group=0
@@ -31,11 +32,14 @@ network={
 }
 ```
 
-2. Create a layer (meta-layer) in the Yocto Repository to host the bitbake (.bb) file for the wifi-setup
+Replace the ssid and psk with your local network details.
+
+2. Create a layer (meta-layer) in the Yocto Repository to host the bitbake (.bb) file for the wifi-setup \
    Example: wifi-autoconnect (layer)
    wifi-autoconnect.bb (bitbake file)
 3. Provide the ssh link of the github repository which hosts the wpa_supplicant.conf file for the variable :
-   SRC_URI =  "link"
+   SRC_URI =  "link" 
+   
    Example: SRC_URI = "git://git@github.com/dhirajbennadi/aesd-final-project.git;protocol=ssh;branch=main"
 4. Provide the commit id of the repository which hosts the wpa_supplicant.conf for the variable :
    SRCREV = "commit id"
