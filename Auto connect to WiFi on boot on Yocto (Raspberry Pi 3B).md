@@ -60,6 +60,7 @@ INITSCRIPT_PARAMS_${PN} = "default"
    1. Provide adequate permission using the command : `install -m 0755 -d ${D}${bindir}`
    
    Here {bindir} refers to the location /usr/bin/
+   
    2. Copy the wpa_supplicant.conf from the remote repository to the `{bindir}` using the command: `install -m 0755 ${S}/wpa_supplicant.conf ${D}${bindir}/`
    
    The `S` over here refers the source location (github repository). For better organization use folder structure. The value of `S` in that case would look : `S = "${WORKDIR}/git/wifi-autoconnect/`
