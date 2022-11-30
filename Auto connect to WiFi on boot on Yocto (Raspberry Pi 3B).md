@@ -14,7 +14,7 @@ All the above knowledge are covered as part of the course learnings
 
 # Copy of files on boot
 
-1. Host a github repository with the file wpa_supplicant.conf and a shell script (eg: wifi-startup-script.sh ) to copy the wpa_supplicant.conf file to the desired destination (etc/init.d/wifi-startup-script.sh)
+1. Host a github repository with the file wpa_supplicant.conf and a shell script (eg: wifi-startup-script.sh ) to copy the wpa_supplicant.conf file (/etc/wpa_supplicant.conf ) and shell script at the following location (etc/init.d/wifi-startup-script.sh)
    The wpa_supplicant.conf file generally has the following content
 
 ```
