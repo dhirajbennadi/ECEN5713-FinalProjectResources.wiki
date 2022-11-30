@@ -12,7 +12,7 @@ The following page outlines the procedure to connect to WiFi using Yocto build s
 
 All the above knowledge are covered as part of the course learnings
 
-# Copy of scripts on boot
+# Copy of files on boot
 
 1. Host a github repository with the file wpa_supplicant.conf and a shell script (eg: wifi-startup-script.sh ) to copy the wpa_supplicant.conf file to the desired destination (etc/init.d/wifi-startup-script.sh)
    The wpa_supplicant.conf file generally has the following content
@@ -80,12 +80,14 @@ ifup wlan0
 
 The commands would copy the wpa_supplicant.conf from /usr/bin to /etc/ which the wifi interface will use to connect to the wifi
 
-# General Advice
+# General Checks
 1. Use a general template for the .bb file as used in the assignments
-2. Once the image is built, check if the wpa_supplicant.conf is available in the rootfs section.
+2. The .bb file should contain the following command to be part of the initialization on boot
+   Command: `inherit update-rc.d`
+3. Once the image is built, check if the wpa_supplicant.conf is available in the rootfs section.
    
    Location: /usr/bin/wpa_supplicant.conf
-3. Once the image is built, check if the wifi-startup-script.sh is available in the rootfs section
+4. Once the image is built, check if the wifi-startup-script.sh is available in the rootfs section
    
    Location: /etc/init.d/wifi-startup-script.sh
 
