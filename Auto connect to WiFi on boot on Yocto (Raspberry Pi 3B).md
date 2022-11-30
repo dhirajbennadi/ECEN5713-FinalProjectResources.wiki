@@ -34,17 +34,20 @@ network={
 
 Replace the ssid and psk with your local network details.
 
-2. Create a layer (meta-layer) in the Yocto Repository to host the bitbake (.bb) file for the wifi-setup \
-   Example: wifi-autoconnect (layer)
+2. Create a layer (meta-layer) in the Yocto Repository to host the bitbake (.bb) file for the wifi-setup
+   
+   Example: 
+   wifi-autoconnect (layer)
    wifi-autoconnect.bb (bitbake file)
 3. Provide the ssh link of the github repository which hosts the wpa_supplicant.conf file for the variable :
-   SRC_URI =  "link" 
-   
+   SRC_URI =  "link"
+
    Example: SRC_URI = "git://git@github.com/dhirajbennadi/aesd-final-project.git;protocol=ssh;branch=main"
 4. Provide the commit id of the repository which hosts the wpa_supplicant.conf for the variable :
    SRCREV = "commit id"
    Example: SRCREV = "34f1f8d47093752b285e53ccfde582714af3e37a" 
-5. Create a template for including the `wifi-startup-script.sh` to be run on boot.
+5. Create a template in the bitbake file for including the `wifi-startup-script.sh` to be run on boot.
+   
    General Template:
 
 ```
@@ -52,7 +55,7 @@ INITSCRIPT_PACKAGES     = "${PN}"
 INITSCRIPT_NAME_${PN}   = "wifi-startup-script.sh"
 INITSCRIPT_PARAMS_${PN} = "default"
 ```
-6. In the `do_install` method perform the following steps
+1. In the `do_install` method perform the following steps
    1. Provide adequate permission using the command : `install -m 0755 -d ${D}${bindir}`
    Here {bindir} refers to the location /usr/bin/
    2. Copy the wpa_supplicant.conf from the remote repository to the `{bindir}` using the command: `install -m 0755 ${S}/wpa_supplicant.conf ${D}${bindir}/`
@@ -62,7 +65,7 @@ INITSCRIPT_PARAMS_${PN} = "default"
    4. Copy to the start-up script from the remote repository to the `init.d` using the command: 
    `install -m 0755 ${S}/wifi-startup-script.sh ${D}${sysconfdir}/init.d`
 
-7. The start-up script would have the following commands
+2. The start-up script would have the following commands
 
 ```
 #!/bin/sh
@@ -77,12 +80,13 @@ ifup wlan0
 
 The commands would copy the wpa_supplicant.conf from /usr/bin to /etc/ which the wifi interface will use to connect to the wifi
 
-
-# Important Notes
-1. Use a general template for the .bb file
-2. Once the image is build, check if the wpa_supplicant.conf is available in the rootfs section.
+# General Advice
+1. Use a general template for the .bb file as used in the assignments
+2. Once the image is built, check if the wpa_supplicant.conf is available in the rootfs section.
+   
    Location: /usr/bin/wpa_supplicant.conf
-3. Once the image is build, check if the wifi-startup-script.sh is available in the rootfs section
+3. Once the image is built, check if the wifi-startup-script.sh is available in the rootfs section
+   
    Location: /etc/init.d/wifi-startup-script.sh
 
 # Advantages
