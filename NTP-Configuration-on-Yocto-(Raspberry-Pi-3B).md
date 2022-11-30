@@ -37,9 +37,12 @@ The Network Time Protocol (NTP) is a networking protocol for clock synchronizati
 # Issues
 On trying to set the time using the `ntpdate server-name` command, ntp is a daemon running in the background and doesnt allow to be overriden.
 To use ntpdate along with ntp, use the command `ntpdate -u server-name`. This command will run on a different port and set the time.
+![NTP Socket in Use](https://user-images.githubusercontent.com/89832913/204684752-5aebf2cc-e5a5-49e8-a00a-4fb0620662ba.png)
+
+
 
 # Output Images
-
+![Procedure to get NTP Working](https://user-images.githubusercontent.com/89832913/204684716-a0628742-1d7f-49af-bacd-8e8979151fe1.png)
 
 
    
