@@ -35,18 +35,19 @@ network={
 Replace the ssid and psk with your local network details.
 
 2. Create a layer (meta-layer) in the Yocto Repository to host the bitbake (.bb) file for the wifi-setup
-   
    Example: 
    wifi-autoconnect (layer)
    wifi-autoconnect.bb (bitbake file)
-3. Provide the ssh link of the github repository which hosts the wpa_supplicant.conf file for the variable :
+3. Make sure this layer is built as part of the core-image. 
+
+4. Provide the ssh link of the github repository which hosts the wpa_supplicant.conf file for the variable :
    SRC_URI =  "link"
 
    Example: SRC_URI = "git://git@github.com/dhirajbennadi/aesd-final-project.git;protocol=ssh;branch=main"
-4. Provide the commit id of the repository which hosts the wpa_supplicant.conf for the variable :
+5. Provide the commit id of the repository which hosts the wpa_supplicant.conf for the variable :
    SRCREV = "commit id"
    Example: SRCREV = "34f1f8d47093752b285e53ccfde582714af3e37a" 
-5. Create a template in the bitbake file for including the `wifi-startup-script.sh` to be run on boot.
+6. Create a template in the bitbake file for including the `wifi-startup-script.sh` to be run on boot.
    
    General Template:
 
