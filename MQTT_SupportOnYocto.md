@@ -21,10 +21,15 @@ Raspberry Pi 3
                           "
 4. Build an image and flash it on SD card.
 5. Check if the following libraries are installed at the following location: usr/lib/
+   
     usr/lib/libpaho-mqtt3a.so.1.3.2:
+
     usr/lib/libpaho-mqtt3cs.so.1.3.2:
+
     usr/lib/libpaho-mqtt3as.so.1.3.2:
+
     usr/lib/libpaho-mqtt3c.so.1.3.2:
+    
 
     The version name might differ based on the board/time of installation
 
