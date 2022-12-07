@@ -21,7 +21,7 @@ Raspberry Pi 3
                           "
 4. Build an image and flash it on SD card.
 5. Check if the following libraries are installed at the following location: usr/lib/
-    usr/lib/libpaho-mqtt3a.so.1.3.2
+    usr/lib/libpaho-mqtt3a.so.1.3.2:
     usr/lib/libpaho-mqtt3cs.so.1.3.2:
     usr/lib/libpaho-mqtt3as.so.1.3.2:
     usr/lib/libpaho-mqtt3c.so.1.3.2:
@@ -34,6 +34,23 @@ To enable the communication between 2 clients using the Publish-Subscribe mechan
 [Brokers](https://iot4beginners.com/top-15-open-source-public-free-brokers-of-mqtt/#:~:text=What%20is%20an%20MQTT%20broker%3F%20An%20MQTT%20broker,broker%20over%20a%20network.%20Open-source%20brokers%20of%20MQTT)
 
 I have used HiveMQ as my MQTT Broker. [HiveMQ](https://www.hivemq.com/)
+
+Create a cluster on HiveMQ. Once the cluster is created the cloud information necessary to connect to the cluster are as follows.
+1. URL
+2. Port
+3. Network Sensitive Information - Username and Password
+
+This information can be used to write an application for the publish and subscribe to `Topics`
+
+A topic is a network channel through which the publisher publishes to and the cloud takes care of routing the network data to the subscribed channel over which the subscriber receives the data.
+
+The basic test code is available at the following location in the Hive MQ Cluster.
+
+Cluster -> Manage Cluster -> Getting Started
+
+The above links would be available once the Cluster is created.
+
+
 
 
 
