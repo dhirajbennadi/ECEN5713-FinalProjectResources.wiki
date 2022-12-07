@@ -23,13 +23,10 @@ Raspberry Pi 3
 5. Check if the following libraries are installed at the following location: usr/lib/
    
     usr/lib/libpaho-mqtt3a.so.1.3.2:
-
     usr/lib/libpaho-mqtt3cs.so.1.3.2:
-
     usr/lib/libpaho-mqtt3as.so.1.3.2:
-
     usr/lib/libpaho-mqtt3c.so.1.3.2:
-    
+
 
     The version name might differ based on the board/time of installation
 
@@ -54,6 +51,10 @@ The basic test code is available at the following location in the Hive MQ Cluste
 Cluster -> Manage Cluster -> Getting Started
 
 The above links would be available once the Cluster is created.
+
+To compile the application code, the `Makefile` would need the LD_FLAG = `-lpaho-mqtt3cs`
+
+
 
 
 
