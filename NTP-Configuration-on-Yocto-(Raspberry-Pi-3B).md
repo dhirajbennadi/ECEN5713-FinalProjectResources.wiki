@@ -11,6 +11,7 @@ The Network Time Protocol (NTP) is a networking protocol for clock synchronizati
 2. Make sure the raspberry-pi is able to connect to the internet. 
    [Wifi Configuration](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/WiFi-and-ssh-Configuration-on-RaspberryPi-with-Yocto-Image)
 3. Adding the following packages in the core-image bb file
+
    IMAGE_INSTALL_append = " ntp \
                             ntpdate \
                           "
