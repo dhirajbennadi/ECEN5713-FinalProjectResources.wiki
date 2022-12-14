@@ -14,7 +14,9 @@ The Network Time Protocol (NTP) is a networking protocol for clock synchronizati
    IMAGE_INSTALL_append = " ntp \
                             ntpdate \
                           "
+
    [Core Image bb file](https://github.com/dhirajbennadi/basicRpi3ImageYocto/blob/main/meta-dhiraj/recipes-dhiraj/images/core-image-dhiraj.bb)
+
    ![Core Image Example](https://github.com/dhirajbennadi/ECEN5713-FinalProjectResources/blob/main/ExtraCredit/NTP_Package.png)
 4. Build an image and flash it on SD card.
 5. Check if the following executables are available in the /usr/sbin/ location:
