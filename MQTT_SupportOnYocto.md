@@ -55,6 +55,18 @@ The above links would be available once the Cluster is created.
 To compile the application code, the `Makefile` would need the LD_FLAG = `-lpaho-mqtt3cs`
 
 
+# Testing on Ubuntu System
+
+The basic code for publish and subscribe can be found at the following link: [Code](https://github.com/dhirajbennadi/aesd-final-project/tree/main/basicMQTT_Testing)
+
+# Output
+
+On one terminal the publish application is executed and on another subscribe application is executed. 
+
+Any message sent from the publisher is received at the subscriber end.
+
+![Output](https://github.com/dhirajbennadi/ECEN5713-FinalProjectResources/blob/main/ExtraCredit/basicTesting.png)
+
 
 
 
