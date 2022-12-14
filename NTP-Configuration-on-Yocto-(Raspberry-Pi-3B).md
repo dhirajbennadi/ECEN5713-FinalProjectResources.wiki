@@ -8,12 +8,13 @@ The Network Time Protocol (NTP) is a networking protocol for clock synchronizati
 # Implementation Steps
 
 1. Make the default configuration for Yocto image for raspberrypi3 (meta-openembedded, meta-raspberrypi and poky submodules are present)
-2. Make sure the raspberry-pi is able to internet. 
+2. Make sure the raspberry-pi is able to connect to the internet. 
    [Wifi Configuration](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/WiFi-and-ssh-Configuration-on-RaspberryPi-with-Yocto-Image)
 3. Adding the following packages in the core-image bb file
    IMAGE_INSTALL_append = " ntp \
                             ntpdate \
                           "
+   [Core Image Example](https://github.com/dhirajbennadi/basicRpi3ImageYocto/blob/main/meta-dhiraj/recipes-dhiraj/images/core-image-dhiraj.bb)
 4. Build an image and flash it on SD card.
 5. Check if the following executables are available in the /usr/sbin/ location:
    ntpd and ntpdate
